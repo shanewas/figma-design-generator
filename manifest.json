@@ -1,0 +1,10 @@
+{
+  "name": "Design Generator",
+  "id": "design-generator-nav-001",
+  "version": "1.0.0",
+  "description": "Generate professional portfolio landing page designs in Figma from a structured brief",
+  "main": "code.js",
+  "ui": "ui.html",
+  "permissions": ["currentPage"],
+  "documentAccess": "current-page"
+}

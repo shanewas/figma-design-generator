@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: #0F1117;
+      color: #E0E4EC;
+      width: 360px;
+      min-height: 480px;
+      padding: 24px;
+      overflow-y: auto;
+    }
+    h1 {
+      font-size: 18px;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 4px;
+    }
+    .subtitle {
+      font-size: 12px;
+      color: #6B7280;
+      margin-bottom: 20px;
+    }
+
+    .field { margin-bottom: 14px; }
+    label {
+      display: block;
+      font-size: 11px;
+      font-weight: 600;
+      color: #888;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 6px;
+    }
+    input, textarea, select {
+      width: 100%;
+      background: #1A1D27;
+      border: 1px solid #2A2D3A;
+      border-radius: 8px;
+      color: #E0E4EC;
+      font-size: 13px;
+      font-family: inherit;
+      padding: 10px 12px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+    input:focus, textarea:focus {
+      border-color: #00D4AA;
+    }
+    textarea { resize: vertical; min-height: 60px; }
+    .hint {
+      font-size: 10px;
+      color: #555;
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-size: 12px;
+      font-weight: 600;
+      color: #00D4AA;
+      margin: 20px 0 10px;
+      font-family: "JetBrains Mono", monospace;
+    }
+
+    .skills-input {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      background: #1A1D27;
+      border: 1px solid #2A2D3A;
+      border-radius: 8px;
+      padding: 8px;
+      min-height: 60px;
+      cursor: text;
+    }
+    .skills-input:focus-within { border-color: #00D4AA; }
+    .skill-tag {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: #1A1A2E;
+      border: 1px solid #2A2D3A;
+      border-radius: 16px;
+      padding: 4px 10px;
+      font-size: 12px;
+    }
+    .skill-tag .remove {
+      cursor: pointer;
+      color: #6B7280;
+      font-size: 14px;
+      line-height: 1;
+    }
+    .skill-tag .remove:hover { color: #ff6680; }
+    #skill-input-field {
+      border: none;
+      background: transparent;
+      outline: none;
+      color: #E0E4EC;
+      font-size: 12px;
+      min-width: 80px;
+      flex: 1;
+    }
+
+    #generate-btn {
+      width: 100%;
+      background: #00D4AA;
+      color: #0F1117;
+      border: none;
+      border-radius: 10px;
+      padding: 14px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 20px;
+      transition: all 0.2s;
+    }
+    #generate-btn:hover { background: #00F5C4; transform: translateY(-1px); }
+    #generate-btn:disabled { background: #2A2D3A; color: #555; cursor: not-allowed; transform: none; }
+
+    .status {
+      text-align: center;
+      font-size: 12px;
+      margin-top: 12px;
+      min-height: 20px;
+    }
+    .status.success { color: #00D4AA; }
+    .status.error { color: #ff6680; }
+
+    .preview {
+      background: #1A1D27;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 14px;
+    }
+    .preview-title { font-size: 11px; color: #888; margin-bottom: 6px; }
+    .preview-content { font-size: 12px; color: #E0E4EC; }
+  </style>
+</head>
+<body>
+
+<h1>🎨 Design Generator</h1>
+<p class="subtitle">Generate a portfolio landing page in Figma</p>
+
+<!-- Basic Info -->
+<div class="field">
+  <label>Your Name</label>
+  <input type="text" id="name" placeholder="Shanewas Ahmed">
+</div>
+
+<div class="field">
+  <label>Professional Title</label>
+  <input type="text" id="title" placeholder="Software Engineer — Japan">
+</div>
+
+<div class="field">
+  <label>Tagline (1 sentence)</label>
+  <input type="text" id="tagline" placeholder="10+ years building systems that scale and don't break">
+</div>
+
+<!-- Skills -->
+<div class="section-title">// 01 — Skills</div>
+<div class="field">
+  <label>Technical Skills (type + press Enter)</label>
+  <div class="skills-input" onclick="document.getElementById('skill-input-field').focus()">
+    <span id="skill-tags"></span>
+    <input id="skill-input-field" placeholder="Python, React, AWS...">
+  </div>
+  <p class="hint">Click outside or press Enter to add. Click tag × to remove.</p>
+</div>
+
+<!-- Projects -->
+<div class="section-title">// 02 — Projects</div>
+<div id="projects-list">
+  <div class="field">
+    <label>Project 1 Title</label>
+    <input type="text" id="proj1-title" placeholder="ATS Resume Analyzer">
+  </div>
+  <div class="field">
+    <label>Project 1 Description</label>
+    <textarea id="proj1-desc" placeholder="ML-powered resume analyzer with TF-IDF matching and FastAPI serving layer"></textarea>
+  </div>
+  <div class="field">
+    <label>Project 1 Tags (comma separated)</label>
+    <input type="text" id="proj1-tags" placeholder="Python, FastAPI, ML, Docker">
+  </div>
+</div>
+
+<!-- Contact -->
+<div class="section-title">// 03 — Contact</div>
+<div class="field">
+  <label>Email</label>
+  <input type="email" id="contact-email" placeholder="shanewas@skycom.jp">
+</div>
+<div class="field">
+  <label>GitHub URL</label>
+  <input type="text" id="contact-github" placeholder="github.com/shanewas">
+</div>
+<div class="field">
+  <label>LinkedIn URL</label>
+  <input type="text" id="contact-linkedin" placeholder="linkedin.com/in/shanewas">
+</div>
+
+<!-- CTA -->
+<button id="generate-btn" onclick="generateDesign()">Generate Design in Figma ✨</button>
+<div class="status" id="status"></div>
+
+<script>
+  let skills = [];
+
+  // Skills tag input handling
+  const skillInput = document.getElementById('skill-input-field');
+  const skillTags = document.getElementById('skill-tags');
+
+  skillInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' || e.key === ',') {
+      e.preventDefault();
+      const val = skillInput.value.trim().replace(/,$/, '');
+      if (val && !skills.includes(val)) {
+        skills.push(val);
+        renderSkills();
+        skillInput.value = '';
+      }
+    } else if (e.key === 'Backspace' && skillInput.value === '' && skills.length > 0) {
+      skills.pop();
+      renderSkills();
+    }
+  });
+
+  function renderSkills() {
+    skillTags.innerHTML = skills.map(s =>
+      `<span class="skill-tag">${escapeHtml(s)}<span class="remove" onclick="removeSkill('${escapeHtml(s)}')">×</span></span>`
+    ).join('');
+  }
+
+  function removeSkill(skill) {
+    skills = skills.filter(s => s !== skill);
+    renderSkills();
+  }
+
+  function escapeHtml(text) {
+    const div = document.createElement('div');
+    div.textContent = text;
+    return div.innerHTML;
+  }
+
+  async function generateDesign() {
+    const btn = document.getElementById('generate-btn');
+    const status = document.getElementById('status');
+    btn.disabled = true;
+    status.textContent = 'Generating...';
+    status.className = 'status';
+
+    const brief = {
+      name: document.getElementById('name').value || 'Your Name',
+      title: document.getElementById('title').value || 'Software Engineer',
+      tagline: document.getElementById('tagline').value || 'Building systems that scale.',
+      skills: skills.length > 0 ? skills : ['Python', 'C#', '.NET', 'Docker', 'AWS', 'Git', 'REST API', 'PostgreSQL'],
+      projects: [
+        {
+          title: document.getElementById('proj1-title').value || 'Portfolio Project',
+          description: document.getElementById('proj1-desc').value || 'A production system shipped to enterprise clients.',
+          tags: (document.getElementById('proj1-tags').value || 'Python, Docker').split(',').map(t => t.trim())
+        }
+      ],
+      contact: {
+        email: document.getElementById('contact-email').value || 'hello@example.com',
+        github: document.getElementById('contact-github').value || 'github.com/example',
+        linkedin: document.getElementById('contact-linkedin').value || 'linkedin.com/in/example'
+      }
+    };
+
+    // Send to Figma plugin code
+    try {
+      parent.postMessage({ type: 'generate', brief }, '*');
+      status.textContent = '✅ Design generated! Check your Figma canvas.';
+      status.className = 'status success';
+    } catch (err) {
+      status.textContent = 'Error: ' + err;
+      status.className = 'status error';
+    }
+
+    btn.disabled = false;
+  }
+
+  // Listen for messages from Figma
+  window.addEventListener('message', (msg) => {
+    if (msg.data.type === 'success') {
+      document.getElementById('status').textContent = '✅ ' + msg.data.message;
+    } else if (msg.data.type === 'error') {
+      document.getElementById('status').textContent = '❌ ' + msg.data.message;
+    }
+  });
+</script>
+</body>
+</html>
