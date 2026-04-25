@@ -1,0 +1,5 @@
+# Figma plugin (keep code.js, ui.html, manifest.json)
+*.ts
+*.map
+node_modules/
+.DS_Store
